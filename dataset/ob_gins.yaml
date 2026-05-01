@@ -1,0 +1,55 @@
+# OB_GINS: Optimization-Based GNSS/INS Integrated Navigation System
+
+# 数据文件
+# Data files
+imufile: "dataset/ADIS16465.txt"
+gnssfile: "dataset/GNSS_RTK.pos"
+outputpath: "dataset/OB_GINS_test"
+
+# 时间信息, s
+# Processing time parameters
+windows: 5
+
+# 默认重力加速度, m/s^2
+# Default gravity acceleration
+gravity: 9.7803267715
+
+# 迭代次数
+# number of iterations
+num_iterations: 5
+
+# 初始化信息
+# Initialization parameters
+initvel: [ 0.0, 0.0, 0.0 ]   # 北东地速度 (NED velocity), m/s
+# initatt: [ 0, 0, 276 ] # 横滚俯仰航向 (RPY attitude), deg
+initatt: [ 0.0, 0.0, 150.0] # 横滚俯仰航向 (RPY attitude), deg
+
+# IMU初始误差
+# IMU constant biases
+initgb: [ 0.0, 0.0, 0.0 ]  # 初始陀螺零偏 (gyroscope biases), deg/hr
+initab: [ 0.0, 0.0, 0.0 ]  # 初始加表零偏 (accelerometer biases), mGal
+
+# IMU文件数据列数 (7-imu only, 8-with odometer)
+# IMU data file columns
+imudatalen: 7
+# IMU原始数据频率, Hz
+# IMU data rate
+imudatarate: 200
+
+# 安装参数
+# Installation parameters
+#antlever: [ -0.073, 0.302, 0.087 ]  # 天线杆臂 (antenna lever), IMU前右下方向, m
+#odolever: [ -0.64, -0.628, 2.122 ]  # 里程计杆臂 (odometer lever), IMU前右下方向, m
+#bodyangle: [ 0, -0.30, -1.09 ]       # IMU到载体的旋转角 (mouting angles to construct C_b^v), deg
+antlever: [ 0.0, 0.0, 0.0 ]  # 天线杆臂 (antenna lever), IMU前右下方向, m
+odolever: [ 0.0, 0.0, 0.0 ]  # 里程计杆臂 (odometer lever), IMU前右下方向, m
+bodyangle: [ 0.0, 0.0, 0.0 ]       # IMU到载体的旋转角 (mouting angles to construct C_b^v), deg
+
+# IMU噪声建模参数
+# IMU noise parameters
+imumodel:
+    arw: 100.0     # deg/sqrt(hr)
+    vrw: 100.0     # m/s/sqrt(hr)
+    gbstd: 25000.0   # deg/hr
+    abstd: 200000.0  # mGal
+    corrtime: 100.0 # hr
